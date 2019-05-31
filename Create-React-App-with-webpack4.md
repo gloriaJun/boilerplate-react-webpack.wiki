@@ -75,68 +75,7 @@ module.exports = function(api) {
 
 ### webpack.config.js
 
-create a file named `<rootDir>/webpack.config.js`.
-
-
-```javascript
-const path = require('path');
-const HtmlWebpackPlugin = require('html-webpack-plugin');
-
-function resolve(dir) {
-  return path.resolve(__dirname, dir);
-}
-
-module.exports = {
-  entry: {
-    main: resolve('src/index.js'),
-  },
-  output: {
-    path: __dirname + '/dist',
-    publicPath: '/',
-    filename: 'bundle.[hash].js',
-  },
-  devtool: 'inline-source-map',
-  module: {
-    rules: [
-      {
-        test: /\.jsx?$/,
-        include: resolve('src'),
-        use: {
-          loader: 'babel-loader',
-        },
-      },
-      {
-        test: /\.s?css$/,
-        use: [
-          {
-            loader: 'style-loader',
-          },
-          {
-            loader: 'css-loader',
-            options: {
-              modules: true,
-              camelCase: true,
-              sourceMap: true,
-            },
-          },
-          {
-            loader: 'sass-loader',
-            options: {
-              sourceMap: true,
-            },
-          },
-        ],
-      },
-    ],
-  },
-  plugins: [
-    new HtmlWebpackPlugin({
-      template: resolve('public/index.html'),
-      filename: './index.html',
-    }),
-  ],
-};
-```
+_TODO: Add config file sample_
 
 ## Create the React App
 
